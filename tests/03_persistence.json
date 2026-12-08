@@ -1,0 +1,22 @@
+[
+  {
+    "case": "true_positive",
+    "rule": "rules/03_persistence_cron_modification.yml",
+    "events": [
+      {
+        "TargetFilename": "/etc/cron.d/sync_job",
+        "FileContent": "*/5 * * * * root /tmp/<conceptual_placeholder>"
+      }
+    ]
+  },
+  {
+    "case": "benign",
+    "rule": "rules/03_persistence_cron_modification.yml",
+    "events": [
+      {
+        "TargetFilename": "/etc/cron.d/logrotate_check",
+        "FileContent": "0 * * * * root /usr/local/bin/check_health.sh"
+      }
+    ]
+  }
+]

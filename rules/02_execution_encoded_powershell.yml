@@ -1,0 +1,22 @@
+title: Encoded PowerShell Command Execution
+id: 22222222-2222-4222-8222-222222222202
+status: experimental
+description: Detects PowerShell invoked with encoded command flags often used to obfuscate execution payloads.
+author: Monicah Kamau
+date: 2026/12/08
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        CommandLine|contains:
+            - ' -enc '
+            - ' -EncodedCommand '
+    condition: selection
+level: high

@@ -1,0 +1,23 @@
+title: Initial Access Scanner User-Agent on Public Endpoint
+id: 11111111-1111-4111-8111-111111111101
+status: experimental
+description: Detects automated vulnerability scanners or exploitation CLI user-agents targeting web endpoints.
+author: Monicah Kamau
+date: 2026/12/08
+tags:
+    - attack.initial_access
+    - attack.t1190
+logsource:
+    category: webserver
+    product: nginx
+detection:
+    selection:
+        cs-user-agent|contains:
+            - 'sqlmap'
+            - 'Nikto'
+            - 'Nuclei'
+            - 'masscan'
+    filter_authorized_scanner:
+        c-ip: '10.99.0.50'
+    condition: selection and not filter_authorized_scanner
+level: medium

@@ -1,0 +1,22 @@
+title: Suspicious Cron Persistence Entry
+id: 33333333-3333-4333-8333-333333333303
+status: experimental
+description: Detects creation or modification of cron entries targeting temporary or user-writable staging directories.
+author: Monicah Kamau
+date: 2026/12/08
+tags:
+    - attack.persistence
+    - attack.t1053.003
+logsource:
+    category: file_event
+    product: linux
+detection:
+    selection:
+        TargetFilename|contains:
+            - '/etc/cron.d/'
+            - '/var/spool/cron/'
+        FileContent|contains:
+            - '/tmp/'
+            - '/dev/shm/'
+    condition: selection
+level: high

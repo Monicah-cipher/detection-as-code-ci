@@ -1,0 +1,24 @@
+[
+  {
+    "case": "true_positive",
+    "rule": "rules/01_initial_access_suspicious_user_agent.yml",
+    "events": [
+      {
+        "c-ip": "198.51.100.10",
+        "cs-user-agent": "sqlmap/1.7.8#stable",
+        "cs-uri-stem": "/api/login"
+      }
+    ]
+  },
+  {
+    "case": "benign",
+    "rule": "rules/01_initial_access_suspicious_user_agent.yml",
+    "events": [
+      {
+        "c-ip": "10.99.0.50",
+        "cs-user-agent": "Nuclei - Open-source project",
+        "cs-uri-stem": "/health"
+      }
+    ]
+  }
+]

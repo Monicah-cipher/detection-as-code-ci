@@ -1,0 +1,28 @@
+title: Potential Data Exfiltration via Outbound Archive Transfer
+id: 44444444-4444-4444-8444-444444444404
+status: experimental
+description: Detects command-line data transfer utilities handling archive or database dump files on outbound requests.
+author: Monicah Kamau
+date: 2026/12/08
+tags:
+    - attack.exfiltration
+    - attack.t1048
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        Image|endswith:
+            - '/curl'
+            - '/scp'
+            - '/nc'
+        CommandLine|contains:
+            - '.tar.gz'
+            - '.zip'
+            - '.sql'
+    filter_localhost:
+        CommandLine|contains:
+            - '127.0.0.1'
+            - 'localhost'
+    condition: selection and not filter_localhost
+level: high
