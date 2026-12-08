@@ -1,0 +1,9 @@
+[PASS] 01_initial_access.json (benign): fired=False
+[FAIL] 01_initial_access.json (true_positive): fired=False, expected=True
+[PASS] 02_execution.json (true_positive): fired=True
+[PASS] 02_execution.json (benign): fired=False
+[PASS] 03_persistence.json (true_positive): fired=True
+[PASS] 03_persistence.json (benign): fired=False
+[PASS] 04_exfiltration.json (true_positive): fired=True
+[PASS] 04_exfiltration.json (benign): fired=False
+CI test harness failed with 1 failure(s).
