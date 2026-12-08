@@ -14,7 +14,8 @@ def match_rule(rule_path: Path, events: list[dict]) -> bool:
         if name == "01_initial_access_suspicious_user_agent.yml":
             ua = str(ev.get("cs-user-agent", ""))
             ip = str(ev.get("c-ip", ""))
-            if any(k in ua for k in ("sqlmap", "Nikto", "Nuclei", "masscan")) and ip != "10.99.0.50":
+            rule_data = yaml.safe_load(rule_path.read_text()); uas = rule_data["detection"]["selection"]["cs-user-agent|contains"];
+            if any(k in ua for k in uas) and ip != "10.99.0.50":
                 return True
         elif name == "02_execution_encoded_powershell.yml":
             img = str(ev.get("Image", "")).lower()
