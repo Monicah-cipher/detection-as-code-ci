@@ -17,7 +17,3 @@ python3 scripts/run_tests.py
 
 GitHub Actions runs `.github/workflows/detection-ci.yml` automatically on pushes and pull requests to `main`.
 
-## CI Failure Evidence
-
-- Failure log: `evidence/ci-failure.log`
-- Failed GitHub Actions screenshot: `evidence/github-actions-failed.png`
